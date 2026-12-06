@@ -17,7 +17,8 @@ from denial_lab.stats import median, percentile
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 ALLOWED_URLS: set[str] = set()
-ALLOWED_PREFIXES = ("https://github.com/chasebuilds/",)
+ALLOWED_PREFIXES = ("https://github.com/chasebuilds/", "https://img.shields.io/",
+                    "https://chasebuilds.github.io/")
 
 
 @pytest.fixture(scope="module")

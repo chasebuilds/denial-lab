@@ -1,5 +1,7 @@
 # denial-lab
 
+[![ci](https://github.com/chasebuilds/denial-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/chasebuilds/denial-lab/actions) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green)
+
 A claim denial analyzer for hospital revenue-cycle analysts. Feed it X12 835 remittance files
 (electronic remittance advice, ERA), a simpler claims CSV for sites that do not have 835s, or
 both. It reads the payment and adjustment detail, then reports denial rate by count and dollars
@@ -10,11 +12,30 @@ underpayment against an optional contract-rate table; and a ranked worklist of o
 (dollars x recoverability). It also flags records that look wrong so you can review them before
 you trust a number.
 
+**Who it's for:** revenue cycle and denial management analysts who need to see where claims are denied, what gets recovered on appeal, and which open denials to work next.
+
 **All data in this repository is synthetic.** The demo files come from a seeded generator in the
 repo. They describe no real patient, hospital, payer or provider, and no protected health
 information (PHI) is used, stored or needed. Payers are named "Payer A" to "Payer F"; every
 identifier, NPI, routing and account number in the demo is an obvious placeholder. Do not put
 real patient data into the demo folders, an issue or a pull request.
+
+![Overview of the claim denials report, light theme](docs/overview-light.png)
+
+![Denials by payer and by CARC category, dark theme](docs/denials-dark.png)
+
+[Live example report](https://chasebuilds.github.io/denial-lab/example-report.html) (the committed demo, rendered from synthetic data).
+
+## What it answers
+
+Numbers below are from the committed synthetic demo.
+
+- What share of claims are denied at first pass? 11.0% (121 of 1,098 claims), $337,841.00 denied.
+- Which payer denies most often? Payer D at 16.0% by claim count; by dollars Payer E leads with $120,433.00 denied.
+- What do appeals recover? 77 appeals filed, overturn rate 66.7% of 42 decided, $143,400.00 recovered.
+- What is left after appeals? 97 final denials (8.8%), $194,441.00.
+- How much of the denied dollars look preventable? $247,273.00 of $337,841.00 (73.2%, using planning-assumption weights).
+- What is on the rework list? 68 open denials, $92,187.00.
 
 - Stdlib only at runtime (Python 3.11+). No numpy, no pandas.
 - Outputs: text, JSON, CSV, and a self-contained HTML report (no CDN, no external assets).
