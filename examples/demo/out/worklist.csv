@@ -1,0 +1,26 @@
+rank,claim_id,payer,dept,code,carc,category,preventable,denied,open,recoverability,score,age_days,appeal_status
+1,C000363,Payer F,Cardiology,93458,252,coding,yes,7800.00,7800.00,0.80,6240.00,76,none
+2,C000153,Payer E,Radiology,70553,16,coding,yes,3100.00,3100.00,0.80,2480.00,64,pending
+3,C000841,Payer A,Radiology,70553,97,coding,yes,3100.00,3100.00,0.80,2480.00,202,none
+4,C000454,Payer D,Cardiology,93458,129,other,no,7800.00,7800.00,0.30,2340.00,76,none
+5,C000325,Payer B,ED,99285,4,coding,yes,2450.00,2450.00,0.80,1960.00,160,pending
+6,C000351,Payer D,Surgery,45378,167,medical_necessity,no,3900.00,3900.00,0.50,1950.00,94,none
+7,C000426,Payer F,Surgery,45378,242,eligibility,yes,3900.00,3900.00,0.45,1755.00,10,none
+8,C000041,Payer F,Radiology,74177,252,coding,yes,1980.00,1980.00,0.80,1584.00,47,none
+9,C000360,Payer F,Radiology,74177,16,coding,yes,1980.00,1980.00,0.80,1584.00,44,pending
+10,C000811,Payer F,Radiology,70553,151,medical_necessity,no,3100.00,3100.00,0.50,1550.00,25,none
+11,C000783,Payer B,ED,99285,27,eligibility,yes,3050.00,3050.00,0.45,1372.50,48,none
+12,C000011,Payer A,ED,99284,11,coding,yes,1650.00,1650.00,0.80,1320.00,6,none
+13,C000322,Payer A,ED,99284,4,coding,yes,1650.00,1650.00,0.80,1320.00,160,none
+14,C000172,Payer A,Cardiology,93306,109,eligibility,yes,2900.00,2900.00,0.45,1305.00,6,none
+15,C001001,Payer C,ED,99285,26,eligibility,yes,2640.00,2640.00,0.45,1188.00,13,none
+16,C000233,Payer C,Oncology,96413,15,authorization,yes,2950.00,2950.00,0.40,1180.00,160,none
+17,C000941,Payer D,ED,99284,22,cob,yes,1650.00,1650.00,0.70,1155.00,5,none
+18,C000094,Payer E,ED,99285,27,eligibility,yes,2450.00,2450.00,0.45,1102.50,59,pending
+19,C000428,Payer F,Radiology,74177,167,medical_necessity,no,1980.00,1980.00,0.50,990.00,32,pending
+20,C000469,Payer A,Radiology,74177,50,medical_necessity,no,1980.00,1980.00,0.50,990.00,90,none
+21,C001049,Payer A,ED,99284,204,eligibility,yes,2060.00,2060.00,0.45,927.00,118,pending
+22,C000502,Payer E,Oncology,96413,129,other,no,2950.00,2950.00,0.30,885.00,142,none
+23,C000668,Payer D,ED,99284,50,medical_necessity,no,1650.00,1650.00,0.50,825.00,108,none
+24,C000747,Payer F,ED,99284,26,eligibility,yes,1650.00,1650.00,0.45,742.50,46,none
+25,C000300,Payer E,ED,99285,119,other,no,2450.00,2450.00,0.30,735.00,104,none

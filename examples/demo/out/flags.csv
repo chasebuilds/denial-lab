@@ -1,0 +1,50 @@
+id,rule,severity,file,row,claim_id,message
+DL001-001,DL001,error,remit_a_2026-09-02.835,158,C000884,CLP billed 430.00 paid 128.00 vs SVC lines billed 530.00 paid 128.00
+DL001-002,DL001,error,remit_a_2026-10-14.835,103,C000507,"CLP billed 1,980.00 paid 980.00 vs SVC lines billed 2,080.00 paid 980.00"
+DL001-003,DL001,error,remit_b_2026-05-27.835,170,C000475,"CLP billed 1,650.00 paid 825.00 vs SVC lines billed 1,750.00 paid 825.00"
+DL001-004,DL001,error,remit_b_2026-09-16.835,93,C000226,"CLP billed 1,450.00 paid 319.00 vs SVC lines billed 1,550.00 paid 319.00"
+DL001-005,DL001,error,remit_b_2026-10-14.835,36,C000274,"CLP billed 3,900.00 paid 1,850.00 vs SVC lines billed 4,000.00 paid 1,850.00"
+DL002-001,DL002,error,remit_a_2026-05-27.835,122,C000863,"billed 1,650.00 - adjustments 867.00 = 783.00, but paid is 808.00"
+DL002-002,DL002,error,remit_a_2026-10-14.835,123,C000598,"billed 2,950.00 - adjustments 1,353.00 = 1,597.00, but paid is 1,622.00"
+DL002-003,DL002,error,remit_b_2026-11-11.835,151,C000663,"billed 190.00 - adjustments 130.00 = 60.00, but paid is 85.00"
+DL002-004,DL002,error,claims.csv,69,C000140,"billed 2,450.00 - adjustments 1,301.00 = 1,149.00, but paid is 1,174.00"
+DL002-005,DL002,error,claims.csv,277,C000576,"billed 120.00 - adjustments 83.00 = 37.00, but paid is 62.00"
+DL002-006,DL002,error,claims.csv,485,C001021,"billed 2,950.00 - adjustments 1,559.00 = 1,391.00, but paid is 1,416.00"
+DL003-001,DL003,warning,remit_a_2026-09-02.835,176,C000960,reason code PR-777 is not in the known table (add it under [carc] in the policy if it is valid)
+DL003-002,DL003,warning,remit_b_2026-07-22.835,230,C000952,reason code PR-999 is not in the known table (add it under [carc] in the policy if it is valid)
+DL003-003,DL003,warning,remit_c_2026-06-03.835,97,C000751,reason code PR-888 is not in the known table (add it under [carc] in the policy if it is valid)
+DL003-004,DL003,warning,claims.csv,68,C000134,reason code PR-888 is not in the known table (add it under [carc] in the policy if it is valid)
+DL003-005,DL003,warning,claims.csv,213,C000453,reason code PR-999 is not in the known table (add it under [carc] in the policy if it is valid)
+DL004-001,DL004,warning,remit_a_2026-11-25.835,118,C000886,claim id also read at remit_a_2026-11-25.835:108; this copy is left out
+DL004-002,DL004,warning,remit_b_2026-05-27.835,263,C000856,claim id also read at remit_b_2026-05-27.835:250; this copy is left out
+DL004-003,DL004,warning,claims.csv,19,C000035,claim id also read at claims.csv:18; this copy is left out
+DL004-004,DL004,warning,claims.csv,526,C000317,claim id also read at remit_c_2026-10-28.835:74; this copy is left out
+DL005-001,DL005,error,remit_a_2026-09-30.835,128,C000414,claim is denied but 43.00 was paid
+DL005-002,DL005,error,remit_a_2026-10-28.835,190,C001062,claim is denied but 664.00 was paid
+DL005-003,DL005,error,remit_c_2026-10-28.835,174,C001057,claim is denied but 36.00 was paid
+DL005-004,DL005,error,claims.csv,12,C000020,claim is denied but 139.00 was paid
+DL005-005,DL005,error,claims.csv,291,C000608,claim is denied but 44.00 was paid
+DL006-001,DL006,warning,remit_b_2026-10-14.835,8,C000059,"paid amount is negative (-15,400.00)"
+DL006-002,DL006,warning,remit_c_2026-05-13.835,206,C000761,"paid amount is negative (-14,880.00)"
+DL006-003,DL006,warning,claims.csv,93,C000211,paid amount is negative (-100.00)
+DL006-004,DL006,warning,claims.csv,492,C001030,"paid amount is negative (-1,612.00)"
+DL007-001,DL007,warning,remit_a_2026-08-05.835,121,C000651,service date 2026-07-24 is after submit date 2026-07-20
+DL007-002,DL007,warning,remit_b_2026-11-11.835,45,C000184,submit date 2026-11-16 is after paid date 2026-11-11
+DL007-003,DL007,warning,remit_b_2026-11-11.835,93,C000338,submit date 2026-11-16 is after paid date 2026-11-11
+DL007-004,DL007,warning,claims.csv,14,C000029,submit date 2026-04-20 is after paid date 2026-04-17
+DL007-005,DL007,warning,claims.csv,125,C000279,submit date 2026-10-08 is after paid date 2026-10-05
+DL007-006,DL007,warning,claims.csv,227,C000480,service date 2026-05-09 is after submit date 2026-05-05
+DL008-001,DL008,warning,remit_a_2026-06-10.835,124,,"provider-level adjustment (WO 125.00) for provider 0000000001; not tied to a claim, review"
+DL008-002,DL008,warning,remit_a_2026-10-14.835,225,,"provider-level adjustment (L6 18.40) for provider 0000000001; not tied to a claim, review"
+DL008-003,DL008,warning,remit_b_2026-10-14.835,246,,"provider-level adjustment (FB -60.00) for provider 0000000001; not tied to a claim, review"
+DL008-004,DL008,warning,remit_c_2026-09-16.835,285,,"provider-level adjustment (WO 240.00) for provider 0000000001; not tied to a claim, review"
+DL009-001,DL009,error,remit_a_2026-07-08.835,143,C000753,DTM050 date '20261345' is not CCYYMMDD
+DL009-002,DL009,error,remit_a_2026-07-08.835,178,,SE01 count '177' does not match the 176 segments from ST to SE
+DL009-003,DL009,error,remit_b_2026-08-19.835,126,C000654,CAS has a partial adjustment triple (4 elements after the group code)
+DL009-004,DL009,error,remit_b_2026-11-11.835,35,C000152,CLP is missing the claim id or has an unusable billed ('12x.00') or paid ('980.00') amount; claim dropped
+DL009-005,DL009,error,claims.csv,30,C000054,billed ('n/a') or paid ('56.00') is not a number; claim dropped
+DL009-006,DL009,error,claims.csv,479,C001008,paid_date '13/45/2026' is not a date
+DL010-001,DL010,warning,claims.csv,92,C000205,no payer name (N1*PR or payer column)
+DL010-002,DL010,warning,claims.csv,140,C000303,no payer name (N1*PR or payer column)
+DL010-003,DL010,warning,claims.csv,155,C000330,no payer name (N1*PR or payer column)
+DL010-004,DL010,warning,claims.csv,491,C001029,no payer name (N1*PR or payer column)

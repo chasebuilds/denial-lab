@@ -1,0 +1,152 @@
+denial-lab report: Synthetic Community Hospital (fictional)
+As of 2026-12-01. Dollars are charges and payments in USD. Synthetic data only. Flags are for review. Code tables are illustrative and partial; the official CARC and RARC lists are maintained by X12 and WPC. Recoverability weights are planning assumptions, not measured values.
+
+Summary
+  Files read / claims used          35 / 1,098 (576 from 835, 522 from CSV; 4 dropped as duplicates or unreadable)
+  Billed / paid                     $4,262,700.00 / $1,730,878.10
+  Initial denials                   121 claims (11.0%), $337,841.00 (7.9% of billed)
+  Final denials (after appeals)     97 claims (8.8%), $194,441.00
+  Appeals                           77 filed (63.6% of denials), 42 decided, overturn rate 66.7%, $143,400.00 recovered (86.2% of decided denial $)
+  Preventable denial $              $247,273.00 of $337,841.00 (73.2%)
+  Days to payment                   median 30.0, mean 30.4, p90 42.0 (n=1,061)
+  Open denials to rework            68 claims, $92,187.00
+  PLB adjustments                   4 ($323.40 as written; provider-level, review)
+  Flags                             49 (22 error, 27 warning)
+
+Denials by payer
+  Payer      Claims  Denied   Rate     Denied $  $ rate     Final $  Recovered $
+  Payer E       203      23  11.3%  $120,433.00   13.1%  $85,342.00   $35,091.00
+  Payer F       128      19  14.8%   $70,560.00   12.6%  $31,590.00   $38,970.00
+  Payer C       185      13   7.0%   $55,055.00    6.8%   $6,922.00   $48,133.00
+  Payer D       162      26  16.0%   $43,240.00   10.3%  $32,431.00   $10,809.00
+  Payer B       195      25  12.8%   $29,078.00    3.8%  $21,954.00    $7,124.00
+  Payer A       221      15   6.8%   $19,475.00    2.5%  $16,202.00    $3,273.00
+  (missing)       4       0   0.0%        $0.00    0.0%       $0.00        $0.00
+
+Denials by CARC category
+  Category           Claims  Denied  Rate     Denied $  $ rate     Final $  Recovered $
+  coding              1,098      29  2.6%  $147,809.00    3.5%  $96,754.00   $51,055.00
+  medical_necessity   1,098      32  2.9%   $72,879.00    1.7%  $24,695.00   $48,184.00
+  authorization       1,098      21  1.9%   $58,283.00    1.4%  $26,991.00   $31,292.00
+  eligibility         1,098      18  1.6%   $26,633.00    0.6%  $21,489.00    $5,144.00
+  other               1,098       9  0.8%   $17,689.00    0.4%  $13,813.00    $3,876.00
+  cob                 1,098       7  0.6%    $7,616.00    0.2%   $3,767.00    $3,849.00
+  timely_filing       1,098       4  0.4%    $3,982.00    0.1%   $3,982.00        $0.00
+  duplicate           1,098       1  0.1%    $2,950.00    0.1%   $2,950.00        $0.00
+
+Denials by CARC (top 12; rates use all claims)
+  CARC  Meaning (illustrative)                                            Denied  Rate    Denied $  $ rate     Final $  Recovered $
+  252   Attachment or other documentation required                             7  0.6%  $75,173.00    1.8%  $75,111.00       $62.00
+  55    Treatment deemed experimental or investigational                      10  0.9%  $47,271.00    1.1%   $5,811.00   $41,460.00
+  11    Diagnosis inconsistent with the procedure                              2  0.2%  $46,150.00    1.1%   $1,650.00   $44,500.00
+  198   Precertification or authorization exceeded                             5  0.5%  $37,120.00    0.9%   $5,930.00   $31,190.00
+  197   Precertification or authorization absent                               8  0.7%  $14,832.00    0.3%  $14,730.00      $102.00
+  129   Prior processing information appears incorrect                         5  0.5%  $13,510.00    0.3%  $11,060.00    $2,450.00
+  167   Diagnosis is not covered                                               8  0.7%  $10,441.00    0.2%  $10,441.00        $0.00
+  4     Procedure code inconsistent with the modifier                          6  0.5%   $9,544.00    0.2%   $4,934.00    $4,610.00
+  16    Claim lacks information or has a billing error                         8  0.7%   $8,785.00    0.2%   $8,665.00      $120.00
+  151   Information does not support the number or frequency of services       7  0.6%   $8,595.00    0.2%   $4,374.00    $4,221.00
+  97    Benefit included in the payment for another service                    6  0.5%   $8,157.00    0.2%   $6,394.00    $1,763.00
+  22    May be covered by another payer (coordination of benefits)             7  0.6%   $7,616.00    0.2%   $3,767.00    $3,849.00
+
+Denials by department
+  Dept        Claims  Denied   Rate     Denied $  $ rate     Final $  Recovered $
+  Inpatient       58       5   8.6%  $184,630.00    7.1%  $71,130.00  $113,500.00
+  ED             249      25  10.0%   $48,304.00    9.1%  $33,148.00   $15,156.00
+  Radiology      216      26  12.0%   $38,990.00    9.9%  $33,081.00    $5,909.00
+  Cardiology     216      21   9.7%   $30,716.00    9.7%  $25,818.00    $4,898.00
+  Oncology        58       6  10.3%   $18,080.00   10.4%  $14,940.00    $3,140.00
+  Surgery         54       3   5.6%   $11,700.00    5.5%  $11,700.00        $0.00
+  Lab            247      35  14.2%    $5,421.00   11.1%   $4,624.00      $797.00
+
+Denials by CPT or DRG (top 10)
+  Code   Claims  Denied   Rate    Denied $  $ rate     Final $  Recovered $
+  470        15       1   6.7%  $62,000.00    6.7%  $62,000.00        $0.00
+  871        18       1   5.6%  $44,500.00    5.6%       $0.00   $44,500.00
+  194        14       2  14.3%  $40,130.00    9.2%   $9,130.00   $31,000.00
+  291        11       1   9.1%  $38,000.00    9.1%       $0.00   $38,000.00
+  99285     130      12   9.2%  $29,375.00    8.9%  $16,525.00   $12,850.00
+  70553      54       8  14.8%  $23,126.00   12.2%  $21,700.00    $1,426.00
+  99284     119      13  10.9%  $18,929.00    9.3%  $16,623.00    $2,306.00
+  96413      58       6  10.3%  $18,080.00   10.4%  $14,940.00    $3,140.00
+  93458      15       2  13.3%  $15,600.00   13.1%  $15,600.00        $0.00
+  93306      82       9  11.0%  $13,019.00    9.1%   $8,409.00    $4,610.00
+
+Appeals and recovery
+  Denied claims 121; appealed 77; decided 42 (28 overturned or partial, 14 upheld); still open 24.
+  Overturn rate 66.7%; $143,400.00 recovered of $166,352.00 denied on decided appeals.
+
+Preventable vs not (default mapping, configurable)
+  Category              Denied $  Preventable $   Share
+  coding             $147,809.00    $147,809.00  100.0%
+  medical_necessity   $72,879.00          $0.00    0.0%
+  authorization       $58,283.00     $58,283.00  100.0%
+  eligibility         $26,633.00     $26,633.00  100.0%
+  other               $17,689.00          $0.00    0.0%
+  cob                  $7,616.00      $7,616.00  100.0%
+  timely_filing        $3,982.00      $3,982.00  100.0%
+  duplicate            $2,950.00      $2,950.00  100.0%
+
+Days to payment (submit to paid)
+  Payer          n  Mean  Median   P90
+  all        1,061  30.4    30.0  42.0
+  (missing)      4  27.2    28.5  30.7
+  Payer A      218  27.4    27.0  36.3
+  Payer B      173  41.1    41.0  53.0
+  Payer C      182  27.7    27.0  39.0
+  Payer D      154  34.9    35.0  43.0
+  Payer E      202  24.3    24.0  31.0
+  Payer F      128  29.5    29.5  36.3
+
+A/R aging at 2026-12-01 (age from submit date)
+  Days    Claims      Balance  Share
+  0-30        11   $76,876.00  18.3%
+  31-60       59  $240,490.00  57.2%
+  61-90       53   $20,495.00   4.9%
+  91-120      47   $28,475.25   6.8%
+  120+       162   $54,391.15  12.9%
+  Total balance $420,733.40; days in A/R 29.8 (90-day billing window); mean age 61.4 days; over 90 days 19.7%.
+
+Underpayment vs contract (single-code claims, denials excluded)
+  Payer    Compared  Under   Expected $    Allowed $  Shortfall
+  Payer E       179     17  $413,679.00  $411,684.60  $1,994.40
+  Payer B       105     15  $183,770.00  $182,839.40    $930.60
+  Payer A       142      0  $316,624.00  $316,624.00      $0.00
+  Payer C       117      0  $369,498.00  $369,498.00      $0.00
+  Payer D       129      0  $150,912.00  $150,912.00      $0.00
+  Payer F       109      0  $219,363.00  $219,363.00      $0.00
+
+Rework worklist (top 10 of 68 open denials; score = open $ x recoverability)
+  #   Claim    Payer    Dept        Code   CARC  Category              Open $  Rec.      Score
+  1   C000363  Payer F  Cardiology  93458  252   coding             $7,800.00  0.80  $6,240.00
+  2   C000153  Payer E  Radiology   70553  16    coding             $3,100.00  0.80  $2,480.00
+  3   C000841  Payer A  Radiology   70553  97    coding             $3,100.00  0.80  $2,480.00
+  4   C000454  Payer D  Cardiology  93458  129   other              $7,800.00  0.30  $2,340.00
+  5   C000325  Payer B  ED          99285  4     coding             $2,450.00  0.80  $1,960.00
+  6   C000351  Payer D  Surgery     45378  167   medical_necessity  $3,900.00  0.50  $1,950.00
+  7   C000426  Payer F  Surgery     45378  242   eligibility        $3,900.00  0.45  $1,755.00
+  8   C000041  Payer F  Radiology   74177  252   coding             $1,980.00  0.80  $1,584.00
+  9   C000360  Payer F  Radiology   74177  16    coding             $1,980.00  0.80  $1,584.00
+  10  C000811  Payer F  Radiology   70553  151   medical_necessity  $3,100.00  0.50  $1,550.00
+
+Remark codes seen (RARC, illustrative meanings)
+  N54       7  Claim information inconsistent with the authorized services
+  M15       5  Separately billed services were bundled
+  MA130     3  Claim has incomplete or invalid information and is unprocessable
+  N30       3  Patient ineligible for this service
+  N4        3  Prior insurance carrier explanation of benefits missing
+
+Flags (49)
+  DL001-001  error   remit_a_2026-09-02.835:158  C000884  CLP billed 430.00 paid 128.00 vs SVC lines billed 530.00 paid 128.00
+  DL001-002  error   remit_a_2026-10-14.835:103  C000507  CLP billed 1,980.00 paid 980.00 vs SVC lines billed 2,080.00 paid 980.00
+  DL001-003  error   remit_b_2026-05-27.835:170  C000475  CLP billed 1,650.00 paid 825.00 vs SVC lines billed 1,750.00 paid 825.00
+  DL001-004  error   remit_b_2026-09-16.835:93  C000226  CLP billed 1,450.00 paid 319.00 vs SVC lines billed 1,550.00 paid 319.00
+  DL001-005  error   remit_b_2026-10-14.835:36  C000274  CLP billed 3,900.00 paid 1,850.00 vs SVC lines billed 4,000.00 paid 1,850.00
+  DL002-001  error   remit_a_2026-05-27.835:122  C000863  billed 1,650.00 - adjustments 867.00 = 783.00, but paid is 808.00
+  DL002-002  error   remit_a_2026-10-14.835:123  C000598  billed 2,950.00 - adjustments 1,353.00 = 1,597.00, but paid is 1,622.00
+  DL002-003  error   remit_b_2026-11-11.835:151  C000663  billed 190.00 - adjustments 130.00 = 60.00, but paid is 85.00
+  DL002-004  error   claims.csv:69  C000140  billed 2,450.00 - adjustments 1,301.00 = 1,149.00, but paid is 1,174.00
+  DL002-005  error   claims.csv:277  C000576  billed 120.00 - adjustments 83.00 = 37.00, but paid is 62.00
+  DL002-006  error   claims.csv:485  C001021  billed 2,950.00 - adjustments 1,559.00 = 1,391.00, but paid is 1,416.00
+  DL003-001  warning remit_a_2026-09-02.835:176  C000960  reason code PR-777 is not in the known table (add it under [carc] in the policy if it is valid)
+  ... 37 more (use the flags command)

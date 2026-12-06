@@ -1,0 +1,22 @@
+org_name = "Synthetic Community Hospital (fictional)"
+as_of = 2026-12-01             # A/R snapshot date and the age base for the worklist
+
+[flags]
+balance_tolerance = 0.01       # DL001 / DL002: dollars of difference allowed
+
+[analysis]
+top_n = 25                     # worklist length
+ar_lookback_days = 90          # days in A/R = balance / (billed in this window / days)
+underpay_tolerance = 0.02      # flag allowed amounts more than 2% under the contract rate
+
+[categories]                   # CARC -> category overrides
+"242" = "eligibility"
+
+[preventable]                  # category -> preventable?
+medical_necessity = false
+
+[carc_preventable]             # CARC overrides
+"119" = false
+
+[recoverability]               # category -> chance a worked denial is recovered (0 to 1)
+coding = 0.80
