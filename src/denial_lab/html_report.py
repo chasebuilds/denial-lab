@@ -58,6 +58,7 @@ margin-bottom:18px;backdrop-filter:blur(18px) saturate(140%);
 .tile .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
 .tile.hi .v{color:var(--accent)}
 .scroll{overflow-x:auto}
+.chart{display:block;min-width:520px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--track);vertical-align:top}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -146,8 +147,10 @@ def _hbars(title: str, rows: list[tuple[str, float, str, str]], fmt: str) -> str
     top = max([v for _, v, _, _ in rows] + [1e-9])
     left, plot_w, bh = 150, 520, 26
     width, height = left + plot_w + 90, 14 + bh * len(rows)
-    parts = [f'<svg viewBox="0 0 {width} {height}" width="100%" role="img" '
-             f'aria-label="{_e(title)}" xmlns="http://www.w3.org/2000/svg">']
+    summary = "; ".join(f"{label} {fmt.format(v)}" for label, v, _, _ in rows)
+    parts = [f'<div class="scroll"><svg class="chart" viewBox="0 0 {width} {height}" '
+             f'width="100%" role="img" aria-label="{_e(title)}" '
+             f'xmlns="http://www.w3.org/2000/svg"><desc>{_e(summary)}</desc>']
     for i, (label, v, color, tip) in enumerate(rows):
         y = 6 + i * bh
         w = plot_w * v / top
@@ -156,7 +159,7 @@ def _hbars(title: str, rows: list[tuple[str, float, str, str]], fmt: str) -> str
             f'<rect x="{left}" y="{y + 2}" width="{max(w, 1):.1f}" height="{bh - 8}" rx="5" '
             f'fill="{color}"><title>{_e(tip)}</title></rect>'
             f'<text x="{left + w + 6:.1f}" y="{y + 15}" class="muted">{_e(fmt.format(v))}</text>')
-    parts.append("</svg>")
+    parts.append("</svg></div>")
     return "".join(parts)
 
 
@@ -169,13 +172,14 @@ def _payer_chart(an: Analysis) -> str:
 
 
 def _category_chart(an: Analysis) -> str:
-    rows = [(g.key, g.denied_cents / 100,
+    rows = [(g.key + (" *" if an.policy.preventable.get(g.key, False) else ""),
+             g.denied_cents / 100,
              "var(--accent)" if an.policy.preventable.get(g.key, False) else "var(--muted)",
              f"{g.key}: {usd(g.denied_cents)} denied, {usd(g.preventable_cents)} preventable")
             for g in an.categories]
     return _hbars("Denied dollars by category", rows, "${:,.0f}") + (
         '<div class="legend"><span><i class="sw" style="background:var(--accent)"></i>'
-        'category mapped as preventable</span><span><i class="sw" '
+        '* category mapped as preventable</span><span><i class="sw" '
         'style="background:var(--muted)"></i>not preventable</span></div>')
 
 
@@ -307,7 +311,7 @@ def to_html(an: Analysis) -> str:
     sub = (f"As of {an.as_of} &middot; {t['claims']:,} claims ({t['claims_835']:,} from 835, "
            f"{t['claims_csv']:,} from CSV) &middot; {t['files']:,} files")
     title = f"Denial lab: {an.org}"
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -362,3 +366,6 @@ illustrative and partial.</footer>
 </body>
 </html>
 """
+    # every th in this report heads a column
+    return page.replace("<th>", '<th scope="col">').replace(
+        '<th class="n">', '<th scope="col" class="n">')

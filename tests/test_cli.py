@@ -86,7 +86,7 @@ def test_top_must_be_positive(capsys):
 
 def test_claims(capsys):
     _, out, _ = run_cli(capsys, "claims", DEMO)
-    assert out.startswith("claim_id,source,") and len(out.splitlines()) == 1099
+    assert out.startswith("claim_id,source,") and len(out.splitlines()) == 1097
 
 
 def test_as_of_changes_aging(capsys):

@@ -117,7 +117,7 @@ def test_underpayment_example():
 
 def test_demo_totals(demo):
     t, a = demo.totals, demo.appeals
-    assert (t["denied_claims"], t["claims"], t["final_denied_claims"]) == (121, 1098, 97)
+    assert (t["denied_claims"], t["claims"], t["final_denied_claims"]) == (121, 1096, 97)
     assert (a.appealed, a.decided) == (77, 42) and round(100 * a.overturn_rate, 1) == 66.7
     assert a.recovered_cents == 14340000
     d = next(g for g in demo.payers if g.key == "Payer D")
@@ -127,7 +127,7 @@ def test_demo_totals(demo):
     w = demo.worklist[0]
     assert (w.claim_id, w.score) == ("C000363", 624000)
     flat = " ".join(README.split())
-    for s in ("121 of 1,098", "**11.0%**", "**97**", "(8.8%)", "**66.7%**", "**$143,400.00**",
+    for s in ("121 of 1,096", "**11.0%**", "**97**", "(8.9%)", "**66.7%**", "**$143,400.00**",
               "**16.0%**", "15 of 105", "**$930.60**", "C000363", "**$6,240.00**"):
         assert s in flat, s
 

@@ -30,10 +30,10 @@ real patient data into the demo folders, an issue or a pull request.
 
 Numbers below are from the committed synthetic demo.
 
-- What share of claims are denied at first pass? 11.0% (121 of 1,098 claims), $337,841.00 denied.
+- What share of claims are denied at first pass? 11.0% (121 of 1,096 claims), $337,841.00 denied.
 - Which payer denies most often? Payer D at 16.0% by claim count; by dollars Payer E leads with $120,433.00 denied.
 - What do appeals recover? 77 appeals filed, overturn rate 66.7% of 42 decided, $143,400.00 recovered.
-- What is left after appeals? 97 final denials (8.8%), $194,441.00.
+- What is left after appeals? 97 final denials (8.9%), $194,441.00.
 - How much of the denied dollars look preventable? $247,273.00 of $337,841.00 (73.2%, using planning-assumption weights).
 - What is on the rework list? 68 open denials, $92,187.00.
 
@@ -104,15 +104,15 @@ missing required column, a blank `claim_id` or a bad side table raises an error.
 
 | Segment | Used for |
 |---|---|
-| `ISA` | Element separator (position 4), component separator (ISA16, position 105) and segment terminator (position 106); the header must be 106 characters with 16 elements. |
+| `ISA` | Element separator (position 4), component separator (ISA16, position 105) and segment terminator (position 106); the header must be 106 characters with 16 elements. The repetition separator (ISA11) is not needed by any segment read here. |
 | `GS`, `ST`, `SE` | Envelope; `ST01` must be `835`; `SE01` is checked against the segment count. |
 | `BPR`, `TRN` | Payment date (`BPR16`, else `DTM*405`) used as every claim's paid date; trace number. |
 | `N1` | `PR` payer name, `PE` payee name. |
-| `CLP` | Claim id, status (`4` denied, `22` reversal), billed, paid, patient responsibility, DRG in `CLP11`. |
+| `CLP` | Claim id, status (`4` denied, `22` reversal, any other code processed), billed, paid, patient responsibility, DRG in `CLP11`. |
 | `NM1`, `REF*LU` | Patient and rendering provider are read but not kept; `REF*LU` is the department. |
 | `DTM` | `232` service date, `050` receipt (submit) date, `472` line service date. |
 | `SVC` | Service line: code (`HC:99213`), billed, paid. |
-| `CAS` | Group code `CO`, `PR`, `OA`, `PI` or `CR`, then up to six CARC, amount, quantity triples, at claim or service level. |
+| `CAS` | Group code `CO`, `PR`, `OA`, `PI` or `CR`, then up to six CARC, amount, quantity triples (quantity optional), at claim or service level. |
 | `LQ*HE`, `MOA`, `MIA` | Remark codes (RARC). |
 | `PLB` | Provider-level adjustments, listed and flagged (DL008). |
 
@@ -156,9 +156,11 @@ the override.
 
 1. **Claims.** 835 and CSV claims are merged (835 files first, then `claims.csv`). A repeated
    claim id keeps the first copy and flags the rest (DL004). A claim whose amounts cannot be read
-   is dropped and flagged (DL009).
+   is dropped and flagged (DL009). A reversal (`CLP02` = 22, or status `reversal`) cancels an
+   earlier adjudication, so it is not a new claim: it and the earlier copy of that claim id are
+   left out of every rate, and a later copy (the correction) is kept without a DL004 flag.
 2. **Denial.** A reason-code adjustment counts as a denial when its group is not `PR` (patient
-   responsibility) and its CARC is not a payment mechanic (1, 2, 3 deductible, coinsurance and
+   responsibility) or `CR` (correction and reversal) and its CARC is not a payment mechanic (1, 2, 3 deductible, coinsurance and
    copay; 23 prior payer; 45 contractual write-off; 253 sequestration). Denied dollars are the
    sum of those adjustments. A claim with `CLP02` = 4 or status `denied` and no such adjustment
    counts for the unpaid part. Partial denials count: a claim is denied if any part is.
@@ -237,8 +239,8 @@ so days in A/R is **30.0**.
 **Underpayment.** Expected 1,000.00 and allowed 900.00 with a 2% tolerance: the line is 20.00
 under the 980.00 threshold, so it is underpaid by **100.00**.
 
-**Demo totals.** 121 of 1,098 claims are denied on first adjudication, **11.0%**; **97** remain
-denied after appeals (8.8%). 77 denials were appealed, 42 decided, with an overturn rate of
+**Demo totals.** 121 of 1,096 claims are denied on first adjudication, **11.0%**; **97** remain
+denied after appeals (8.9%). 77 denials were appealed, 42 decided, with an overturn rate of
 **66.7%** and **$143,400.00** recovered. Payer D has the highest denial rate, **16.0%**. Payer B
 pays below contract on 15 of 105 compared claims (shortfall **$930.60**). The top worklist item
 is claim C000363 with a score of **$6,240.00**.
@@ -253,13 +255,13 @@ denial-lab report: Synthetic Community Hospital (fictional)
 As of 2026-12-01. Dollars are charges and payments in USD. Synthetic data only. Flags are for review. Code tables are illustrative and partial; the official CARC and RARC lists are maintained by X12 and WPC. Recoverability weights are planning assumptions, not measured values.
 
 Summary
-  Files read / claims used          35 / 1,098 (576 from 835, 522 from CSV; 4 dropped as duplicates or unreadable)
-  Billed / paid                     $4,262,700.00 / $1,730,878.10
-  Initial denials                   121 claims (11.0%), $337,841.00 (7.9% of billed)
-  Final denials (after appeals)     97 claims (8.8%), $194,441.00
+  Files read / claims used          35 / 1,096 (574 from 835, 522 from CSV; 4 dropped as duplicates or unreadable; 2 left out as reversals (CLP02 = 22) or the claims they reverse)
+  Billed / paid                     $4,200,700.00 / $1,761,158.10
+  Initial denials                   121 claims (11.0%), $337,841.00 (8.0% of billed)
+  Final denials (after appeals)     97 claims (8.9%), $194,441.00
   Appeals                           77 filed (63.6% of denials), 42 decided, overturn rate 66.7%, $143,400.00 recovered (86.2% of decided denial $)
   Preventable denial $              $247,273.00 of $337,841.00 (73.2%)
-  Days to payment                   median 30.0, mean 30.4, p90 42.0 (n=1,061)
+  Days to payment                   median 30.0, mean 30.4, p90 42.0 (n=1,059)
   Open denials to rework            68 claims, $92,187.00
   PLB adjustments                   4 ($323.40 as written; provider-level, review)
   Flags                             49 (22 error, 27 warning)
@@ -268,9 +270,9 @@ Denials by payer
   Payer      Claims  Denied   Rate     Denied $  $ rate     Final $  Recovered $
   Payer E       203      23  11.3%  $120,433.00   13.1%  $85,342.00   $35,091.00
   Payer F       128      19  14.8%   $70,560.00   12.6%  $31,590.00   $38,970.00
-  Payer C       185      13   7.0%   $55,055.00    6.8%   $6,922.00   $48,133.00
+  Payer C       184      13   7.1%   $55,055.00    7.1%   $6,922.00   $48,133.00
   Payer D       162      26  16.0%   $43,240.00   10.3%  $32,431.00   $10,809.00
-  Payer B       195      25  12.8%   $29,078.00    3.8%  $21,954.00    $7,124.00
+  Payer B       194      25  12.9%   $29,078.00    4.0%  $21,954.00    $7,124.00
   Payer A       221      15   6.8%   $19,475.00    2.5%  $16,202.00    $3,273.00
   (missing)       4       0   0.0%        $0.00    0.0%       $0.00        $0.00
 ```

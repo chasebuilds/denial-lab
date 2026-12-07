@@ -60,12 +60,18 @@ def _cas(parts: list[str], level: str) -> tuple[list[Adj], list[str]]:
     group = parts[1] if len(parts) > 1 else ""
     if group not in GROUPS:
         return out, [f"CAS group code {group!r} is not one of {'/'.join(GROUPS)}"]
-    body = parts[2:]
-    if len(body) % 3:
-        msgs.append(f"CAS has a partial adjustment triple ({len(body)} elements after the "
-                    "group code)")
-    for i in range(0, len(body) - len(body) % 3, 3):
+    # Quantity is optional and trailing empty elements are omitted, so pad the last triple.
+    body = parts[2:] + [""] * (-len(parts[2:]) % 3)
+    if len(body) > 18:
+        msgs.append(f"CAS has {len(body) // 3} adjustment triples; the 835 allows six")
+    for i in range(0, len(body), 3):
         carc, amt, qty = body[i], body[i + 1], body[i + 2]
+        if not (carc or amt or qty):
+            continue
+        if carc and not amt:
+            msgs.append(f"CAS has a partial adjustment triple (reason code {carc!r} with no "
+                        "amount)")
+            continue
         cents = parse_money(amt)
         if not carc or cents is None:
             msgs.append(f"CAS adjustment {carc!r} amount {amt!r} is not usable")

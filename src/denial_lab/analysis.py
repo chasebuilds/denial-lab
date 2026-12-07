@@ -65,6 +65,7 @@ class Appeals:
     open_appeals: int
     denied_cents_decided: int
     recovered_cents: int
+    recovered_cents_decided: int
 
     @property
     def appeal_rate(self) -> float | None:
@@ -76,7 +77,7 @@ class Appeals:
 
     @property
     def recovery_rate(self) -> float | None:
-        return self.recovered_cents / self.denied_cents_decided \
+        return self.recovered_cents_decided / self.denied_cents_decided \
             if self.denied_cents_decided else None
 
 
@@ -279,7 +280,7 @@ def _rarcs(claims: list[Claim]) -> list[tuple[str, int]]:
 
 def analyze(ds: Dataset, as_of: date) -> Analysis:
     pol = ds.policy
-    claims, flags = check(ds)
+    claims, flags, reversed_out = check(ds)
     denied = [c for c in claims if c.denied]
     appealed = [c for c in denied if c.appealed]
     decided = [c for c in denied if c.appeal_outcome in DECIDED]
@@ -289,7 +290,8 @@ def analyze(ds: Dataset, as_of: date) -> Analysis:
         sum(1 for c in decided if c.appeal_outcome == "upheld"),
         sum(1 for c in appealed if c.appeal_outcome not in DECIDED
             and c.appeal_status not in ("closed", "written_off")),
-        sum(c.denied_cents for c in decided), sum(c.recovered_cents for c in denied))
+        sum(c.denied_cents for c in decided), sum(c.recovered_cents for c in denied),
+        sum(c.recovered_cents for c in decided))
     prev = sum(a for c in denied for k, a in c.denial_parts if pol.preventable_of(k))
     total_denied = sum(c.denied_cents for c in denied)
     days = [(c.paid_date - c.submit_date).days for c in claims
@@ -322,7 +324,8 @@ def analyze(ds: Dataset, as_of: date) -> Analysis:
         "final_denied_cents": sum(c.net_denied for c in denied),
         "open_denials": len(work), "open_cents": sum(c.net_denied for _, c, *_ in work),
         "plbs": len(ds.plbs), "plb_cents": sum(p.total for p in ds.plbs),
-        "flags": len(flags), "dropped": len(ds.claims) - len(claims),
+        "flags": len(flags), "dropped": len(ds.claims) - len(claims) - reversed_out,
+        "reversals": reversed_out,
     }
     return Analysis(
         org=pol.org_name, as_of=as_of, policy=pol, claims=claims, flags=flags, plbs=ds.plbs,

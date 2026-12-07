@@ -363,3 +363,19 @@ def test_claim_without_closing_se_is_still_read():
 
 def test_clp_keeps_file_name():
     assert parse(era([clp()]), "x_2026.835").claims[0].file == "x_2026.835"
+
+
+def test_cas_quantity_is_optional():
+    r = parse(era([clp(), ["CAS", "CO", "45", "30.00"], ["CAS", "CO", "45", "5.00", "", "97",
+                                                             "5.00"]]))
+    assert not r.problems
+    assert [(a.carc, a.amount) for a in r.claims[0].adjustments] == [
+        ("45", 3000), ("45", 500), ("97", 500)]
+
+
+def test_cas_more_than_six_triples_is_a_problem():
+    parts = ["CAS", "CO"]
+    for _ in range(7):
+        parts += ["45", "1.00", "1"]
+    r = parse(era([clp(), parts]))
+    assert len(r.claims[0].adjustments) == 7 and "six" in r.problems[0].message

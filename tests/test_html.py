@@ -81,3 +81,9 @@ def test_html_is_deterministic():
 
 def test_no_em_dash_in_output(html):
     assert chr(0x2014) not in html
+
+
+def test_headers_scoped_and_charts_scroll(html):
+    assert '<th>' not in html and '<th class="n">' not in html and '<th scope="col"' in html
+    assert html.count('<div class="scroll"><svg class="chart"') == 3
+    assert '* category mapped as preventable' in html

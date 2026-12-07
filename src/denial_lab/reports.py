@@ -77,7 +77,9 @@ def _rate_lines(an: Analysis) -> list[str]:
     return [
         f"  Files read / claims used          {t['files']:,} / {n:,} "
         f"({t['claims_835']:,} from 835, {t['claims_csv']:,} from CSV; {t['dropped']:,} dropped "
-        "as duplicates or unreadable)",
+        "as duplicates or unreadable"
+        + (f"; {t['reversals']:,} left out as reversals (CLP02 = 22) or the claims they reverse)"
+           if t["reversals"] else ")"),
         f"  Billed / paid                     {usd(t['billed_cents'])} / {usd(t['paid_cents'])}",
         f"  Initial denials                   {t['denied_claims']:,} claims "
         f"({pct(t['denied_claims'] / n if n else None)}), {usd(t['denied_cents'])} "
@@ -135,8 +137,8 @@ def to_text(an: Analysis, limit: int | None = 12) -> str:
             f"  Denied claims {a.denied_claims:,}; appealed {a.appealed:,}; decided {a.decided:,} "
             f"({a.overturned:,} overturned or partial, {a.upheld:,} upheld); still open "
             f"{a.open_appeals:,}.",
-            f"  Overturn rate {pct(a.overturn_rate)}; {usd(a.recovered_cents)} recovered of "
-            f"{usd(a.denied_cents_decided)} denied on decided appeals.", ""]
+            f"  Overturn rate {pct(a.overturn_rate)}; {usd(a.recovered_cents_decided)} "
+            f"recovered of {usd(a.denied_cents_decided)} denied on decided appeals.", ""]
     prow = [[g.key, usd(g.denied_cents), usd(g.preventable_cents),
              pct(g.preventable_cents / g.denied_cents if g.denied_cents else None)]
             for g in an.categories]

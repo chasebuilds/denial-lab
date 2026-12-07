@@ -2,13 +2,13 @@ denial-lab report: Synthetic Community Hospital (fictional)
 As of 2026-12-01. Dollars are charges and payments in USD. Synthetic data only. Flags are for review. Code tables are illustrative and partial; the official CARC and RARC lists are maintained by X12 and WPC. Recoverability weights are planning assumptions, not measured values.
 
 Summary
-  Files read / claims used          35 / 1,098 (576 from 835, 522 from CSV; 4 dropped as duplicates or unreadable)
-  Billed / paid                     $4,262,700.00 / $1,730,878.10
-  Initial denials                   121 claims (11.0%), $337,841.00 (7.9% of billed)
-  Final denials (after appeals)     97 claims (8.8%), $194,441.00
+  Files read / claims used          35 / 1,096 (574 from 835, 522 from CSV; 4 dropped as duplicates or unreadable; 2 left out as reversals (CLP02 = 22) or the claims they reverse)
+  Billed / paid                     $4,200,700.00 / $1,761,158.10
+  Initial denials                   121 claims (11.0%), $337,841.00 (8.0% of billed)
+  Final denials (after appeals)     97 claims (8.9%), $194,441.00
   Appeals                           77 filed (63.6% of denials), 42 decided, overturn rate 66.7%, $143,400.00 recovered (86.2% of decided denial $)
   Preventable denial $              $247,273.00 of $337,841.00 (73.2%)
-  Days to payment                   median 30.0, mean 30.4, p90 42.0 (n=1,061)
+  Days to payment                   median 30.0, mean 30.4, p90 42.0 (n=1,059)
   Open denials to rework            68 claims, $92,187.00
   PLB adjustments                   4 ($323.40 as written; provider-level, review)
   Flags                             49 (22 error, 27 warning)
@@ -17,22 +17,22 @@ Denials by payer
   Payer      Claims  Denied   Rate     Denied $  $ rate     Final $  Recovered $
   Payer E       203      23  11.3%  $120,433.00   13.1%  $85,342.00   $35,091.00
   Payer F       128      19  14.8%   $70,560.00   12.6%  $31,590.00   $38,970.00
-  Payer C       185      13   7.0%   $55,055.00    6.8%   $6,922.00   $48,133.00
+  Payer C       184      13   7.1%   $55,055.00    7.1%   $6,922.00   $48,133.00
   Payer D       162      26  16.0%   $43,240.00   10.3%  $32,431.00   $10,809.00
-  Payer B       195      25  12.8%   $29,078.00    3.8%  $21,954.00    $7,124.00
+  Payer B       194      25  12.9%   $29,078.00    4.0%  $21,954.00    $7,124.00
   Payer A       221      15   6.8%   $19,475.00    2.5%  $16,202.00    $3,273.00
   (missing)       4       0   0.0%        $0.00    0.0%       $0.00        $0.00
 
 Denials by CARC category
   Category           Claims  Denied  Rate     Denied $  $ rate     Final $  Recovered $
-  coding              1,098      29  2.6%  $147,809.00    3.5%  $96,754.00   $51,055.00
-  medical_necessity   1,098      32  2.9%   $72,879.00    1.7%  $24,695.00   $48,184.00
-  authorization       1,098      21  1.9%   $58,283.00    1.4%  $26,991.00   $31,292.00
-  eligibility         1,098      18  1.6%   $26,633.00    0.6%  $21,489.00    $5,144.00
-  other               1,098       9  0.8%   $17,689.00    0.4%  $13,813.00    $3,876.00
-  cob                 1,098       7  0.6%    $7,616.00    0.2%   $3,767.00    $3,849.00
-  timely_filing       1,098       4  0.4%    $3,982.00    0.1%   $3,982.00        $0.00
-  duplicate           1,098       1  0.1%    $2,950.00    0.1%   $2,950.00        $0.00
+  coding              1,096      29  2.6%  $147,809.00    3.5%  $96,754.00   $51,055.00
+  medical_necessity   1,096      32  2.9%   $72,879.00    1.7%  $24,695.00   $48,184.00
+  authorization       1,096      21  1.9%   $58,283.00    1.4%  $26,991.00   $31,292.00
+  eligibility         1,096      18  1.6%   $26,633.00    0.6%  $21,489.00    $5,144.00
+  other               1,096       9  0.8%   $17,689.00    0.4%  $13,813.00    $3,876.00
+  cob                 1,096       7  0.6%    $7,616.00    0.2%   $3,767.00    $3,849.00
+  timely_filing       1,096       4  0.4%    $3,982.00    0.1%   $3,982.00        $0.00
+  duplicate           1,096       1  0.1%    $2,950.00    0.1%   $2,950.00        $0.00
 
 Denials by CARC (top 12; rates use all claims)
   CARC  Meaning (illustrative)                                            Denied  Rate    Denied $  $ rate     Final $  Recovered $
@@ -40,7 +40,7 @@ Denials by CARC (top 12; rates use all claims)
   55    Treatment deemed experimental or investigational                      10  0.9%  $47,271.00    1.1%   $5,811.00   $41,460.00
   11    Diagnosis inconsistent with the procedure                              2  0.2%  $46,150.00    1.1%   $1,650.00   $44,500.00
   198   Precertification or authorization exceeded                             5  0.5%  $37,120.00    0.9%   $5,930.00   $31,190.00
-  197   Precertification or authorization absent                               8  0.7%  $14,832.00    0.3%  $14,730.00      $102.00
+  197   Precertification or authorization absent                               8  0.7%  $14,832.00    0.4%  $14,730.00      $102.00
   129   Prior processing information appears incorrect                         5  0.5%  $13,510.00    0.3%  $11,060.00    $2,450.00
   167   Diagnosis is not covered                                               8  0.7%  $10,441.00    0.2%  $10,441.00        $0.00
   4     Procedure code inconsistent with the modifier                          6  0.5%   $9,544.00    0.2%   $4,934.00    $4,610.00
@@ -51,7 +51,7 @@ Denials by CARC (top 12; rates use all claims)
 
 Denials by department
   Dept        Claims  Denied   Rate     Denied $  $ rate     Final $  Recovered $
-  Inpatient       58       5   8.6%  $184,630.00    7.1%  $71,130.00  $113,500.00
+  Inpatient       56       5   8.9%  $184,630.00    7.3%  $71,130.00  $113,500.00
   ED             249      25  10.0%   $48,304.00    9.1%  $33,148.00   $15,156.00
   Radiology      216      26  12.0%   $38,990.00    9.9%  $33,081.00    $5,909.00
   Cardiology     216      21   9.7%   $30,716.00    9.7%  $25,818.00    $4,898.00
@@ -63,7 +63,7 @@ Denials by CPT or DRG (top 10)
   Code   Claims  Denied   Rate    Denied $  $ rate     Final $  Recovered $
   470        15       1   6.7%  $62,000.00    6.7%  $62,000.00        $0.00
   871        18       1   5.6%  $44,500.00    5.6%       $0.00   $44,500.00
-  194        14       2  14.3%  $40,130.00    9.2%   $9,130.00   $31,000.00
+  194        12       2  16.7%  $40,130.00   10.8%   $9,130.00   $31,000.00
   291        11       1   9.1%  $38,000.00    9.1%       $0.00   $38,000.00
   99285     130      12   9.2%  $29,375.00    8.9%  $16,525.00   $12,850.00
   70553      54       8  14.8%  $23,126.00   12.2%  $21,700.00    $1,426.00
@@ -89,11 +89,11 @@ Preventable vs not (default mapping, configurable)
 
 Days to payment (submit to paid)
   Payer          n  Mean  Median   P90
-  all        1,061  30.4    30.0  42.0
+  all        1,059  30.4    30.0  42.0
   (missing)      4  27.2    28.5  30.7
   Payer A      218  27.4    27.0  36.3
-  Payer B      173  41.1    41.0  53.0
-  Payer C      182  27.7    27.0  39.0
+  Payer B      172  41.0    40.5  53.0
+  Payer C      181  27.7    27.0  39.0
   Payer D      154  34.9    35.0  43.0
   Payer E      202  24.3    24.0  31.0
   Payer F      128  29.5    29.5  36.3

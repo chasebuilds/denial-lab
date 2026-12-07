@@ -201,7 +201,7 @@ def test_dl007_one_flag_per_claim():
 def test_dl008_plb():
     plb = Plb("a.835", 20, "P1", D(2026, 12, 31), (("WO", 1250), ("L6", -200)))
     ds = Dataset([paid_claim("A")], plbs=[plb])
-    _, flags = check(ds)
+    _, flags, _ = check(ds)
     assert [f.rule for f in flags] == ["DL008"] and "review" in flags[0].message
     assert "12.50" in flags[0].message and flags[0].claim_id == ""
 
@@ -255,3 +255,27 @@ def test_severity_comes_from_the_rule_table():
 def test_flag_has_location():
     f = flags_of(claim("A", payer=""))[0]
     assert (f.file, f.row, f.claim_id) == ("x.csv", 2, "A")
+
+
+def test_reversal_and_correction_do_not_double_count():
+    text = era([clp("A", "4", billed="100.00", paid="0.00", pr=""), ["CAS", "CO", "50", "100.00"],
+                clp("A", "22", billed="-100.00", paid="0.00", pr=""),
+                ["CAS", "CO", "50", "-100.00"],
+                clp("A", "1", billed="100.00", paid="60.00", pr=""), ["CAS", "CO", "45", "40.00"]])
+    r = parse(text)
+    an = run(r.claims)
+    assert [c.status for c in an.claims] == ["processed"] and an.claims[0].paid == 6000
+    assert an.totals["claims"] == 1 and an.totals["denied_claims"] == 0
+    assert an.totals["reversals"] == 2 and an.totals["dropped"] == 0
+    assert "DL004" not in rules(an)
+
+
+def test_lone_reversal_is_left_out_but_still_flagged():
+    an = run([paid_claim("A"), claim("B", billed=10000, paid=-6000, status="reversal")])
+    assert [c.claim_id for c in an.claims] == ["A"] and an.totals["reversals"] == 1
+    assert "DL006" in rules(an)
+
+
+def test_cr_group_is_not_a_denial():
+    c = claim("A", billed=10000, paid=6000, adjs=[adj("CO", "45", 4000), adj("CR", "16", 500)])
+    assert not c.denied

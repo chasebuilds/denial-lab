@@ -30,7 +30,9 @@ class Adj:
 
     @property
     def denial(self) -> bool:
-        return self.group != "PR" and self.carc not in NON_DENIAL
+        # PR is the patient's share; CR (correction and reversal, a pre-5010 group) undoes an
+        # earlier adjustment rather than denying anything.
+        return self.group not in ("PR", "CR") and self.carc not in NON_DENIAL
 
 
 @dataclass

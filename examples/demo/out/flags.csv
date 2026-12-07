@@ -40,7 +40,7 @@ DL008-003,DL008,warning,remit_b_2026-10-14.835,246,,"provider-level adjustment (
 DL008-004,DL008,warning,remit_c_2026-09-16.835,285,,"provider-level adjustment (WO 240.00) for provider 0000000001; not tied to a claim, review"
 DL009-001,DL009,error,remit_a_2026-07-08.835,143,C000753,DTM050 date '20261345' is not CCYYMMDD
 DL009-002,DL009,error,remit_a_2026-07-08.835,178,,SE01 count '177' does not match the 176 segments from ST to SE
-DL009-003,DL009,error,remit_b_2026-08-19.835,126,C000654,CAS has a partial adjustment triple (4 elements after the group code)
+DL009-003,DL009,error,remit_b_2026-08-19.835,126,C000654,CAS has a partial adjustment triple (reason code '97' with no amount)
 DL009-004,DL009,error,remit_b_2026-11-11.835,35,C000152,CLP is missing the claim id or has an unusable billed ('12x.00') or paid ('980.00') amount; claim dropped
 DL009-005,DL009,error,claims.csv,30,C000054,billed ('n/a') or paid ('56.00') is not a number; claim dropped
 DL009-006,DL009,error,claims.csv,479,C001008,paid_date '13/45/2026' is not a date

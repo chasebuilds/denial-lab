@@ -27,24 +27,36 @@ def _money(c: int) -> str:
     return fmt_money(c)
 
 
-def check(ds: Dataset) -> tuple[list[Claim], list[Flag]]:
-    """Return the claims kept for analysis (duplicates removed) and every flag, ids assigned."""
+def check(ds: Dataset) -> tuple[list[Claim], list[Flag], int]:
+    """Claims kept for analysis, every flag (ids assigned) and how many reversal records
+    (CLP02 = 22) and claims they reverse were left out of the rates.
+
+    A reversal cancels an earlier adjudication of the same claim id, so it is not a new claim:
+    it and the earlier copy leave the rates, and a later copy of that id (the correction) is
+    kept without a DL004 flag. Reversals are still checked for flags.
+    """
     tol = ds.policy.balance_tol
     raw: list[tuple[str, str, int, str, str]] = []  # rule, file, row, claim id, message
 
     def add(rule: str, c: Claim, msg: str) -> None:
         raw.append((rule, c.file, c.row, c.claim_id, msg))
 
-    kept: list[Claim] = []
+    checked: list[Claim] = []
     first: dict[str, Claim] = {}
+    reversed_out: set[int] = set()  # id() of reversals and the claims they cancel
     for c in ds.claims:
+        if c.status == "reversal":
+            orig = first.pop(c.claim_id, None)
+            reversed_out.update({id(c)} | ({id(orig)} if orig is not None else set()))
+            checked.append(c)
+            continue
         if c.claim_id in first:
             add("DL004", c, f"claim id also read at {first[c.claim_id].where}; this copy is "
                 "left out")
             continue
         first[c.claim_id] = c
-        kept.append(c)
-    for c in kept:
+        checked.append(c)
+    for c in checked:
         if c.services:
             sb, sp = sum(s.billed for s in c.services), sum(s.paid for s in c.services)
             if abs(sb - c.billed) > tol or abs(sp - c.paid) > tol:
@@ -87,4 +99,4 @@ def check(ds: Dataset) -> tuple[list[Claim], list[Flag]]:
         counts[rule] += 1
         flags.append(Flag(f"{rule}-{counts[rule]:03d}", rule, RULES[rule][1], file, row, cid,
                           msg))
-    return kept, flags
+    return [c for c in checked if id(c) not in reversed_out], flags, len(reversed_out)
